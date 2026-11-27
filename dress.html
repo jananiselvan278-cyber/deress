@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153a83">
+  <title>Janani Fashion World | 3D Showroom</title>
+  <style>
+    :root{--blue:#173d87;--deep:#102b61;--pink:#f5dce8;--rose:#c86691;--ink:#17243a;--muted:#6d788a;--paper:#fff;--line:#e7eaf0;--gold:#e5a84c}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#e8edf5}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    #app{position:relative;width:100%;height:100dvh;overflow:hidden;background:#dce7f1}#world{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+    .topbar{position:absolute;z-index:5;left:18px;right:18px;top:15px;min-height:64px;display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.8);border-radius:16px;box-shadow:0 12px 35px #152b4c20;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:215px}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#244e9b,#102c65);color:#fff;display:grid;place-items:center;font-size:21px}.brand strong{display:block;color:var(--blue);font-size:15px;letter-spacing:.1px}.brand small{display:block;font-size:10px;color:#8a91a0;margin-top:3px;letter-spacing:1.3px;text-transform:uppercase}
+    .search-wrap{position:relative;max-width:330px;flex:1}.search-wrap input{width:100%;height:40px;padding:0 14px 0 38px;border:1px solid var(--line);border-radius:11px;background:#f8f9fc;outline:none}.search-wrap input:focus{border-color:#7895cc}.search-icon{position:absolute;left:13px;top:10px;color:#737f92}
+    .nav-cats{display:flex;align-items:center;gap:7px;flex:1;overflow:auto;scrollbar-width:none}.nav-cats::-webkit-scrollbar{display:none}.nav-cats button,.ghost-btn{white-space:nowrap;border:0;border-radius:9px;background:transparent;color:#4e5c70;padding:9px 10px;font-size:12px}.nav-cats button:hover,.nav-cats button.active{background:#edf1fa;color:var(--blue);font-weight:700}
+    .cart-trigger{position:relative;flex-shrink:0;border:0;border-radius:11px;padding:11px 15px;color:white;background:var(--blue);font-weight:700;box-shadow:0 7px 16px #173d8733}.cart-trigger span{margin-left:7px;background:#fff;color:var(--blue);border-radius:20px;padding:2px 7px;font-size:11px}
+    .welcome{position:absolute;z-index:2;left:50%;top:102px;transform:translateX(-50%);padding:10px 17px;border-radius:30px;background:#ffffffdf;color:var(--blue);box-shadow:0 5px 20px #122a4b18;font-size:12px;white-space:nowrap;pointer-events:none}
+    .side-tools{position:absolute;z-index:4;left:18px;top:100px;display:grid;gap:8px}.side-tools button{border:1px solid #ffffffaa;background:#fffffff0;color:var(--blue);border-radius:11px;padding:10px 12px;box-shadow:0 5px 16px #17314c18;text-align:left;font-size:12px;font-weight:650}
+    .hint{position:absolute;left:18px;bottom:18px;z-index:2;max-width:330px;padding:11px 14px;border:1px solid #ffffffad;border-radius:12px;background:#ffffffdf;color:#526174;box-shadow:0 7px 18px #122a4b14;font-size:11px;line-height:1.55;pointer-events:none}.hint b{color:var(--blue)}
+    .minimap{position:absolute;right:380px;bottom:18px;z-index:3;width:138px;height:118px;border-radius:13px;border:2px solid #fff;box-shadow:0 8px 22px #122a4b25;background:#183052}.map-label{position:absolute;right:389px;bottom:122px;color:#fff;text-shadow:0 1px 3px #000;font-size:10px;z-index:3;letter-spacing:.6px}
+    .cart-panel{position:absolute;z-index:6;right:18px;top:94px;bottom:18px;width:342px;display:flex;flex-direction:column;background:#fff;border-radius:17px;box-shadow:0 14px 45px #102b6140;overflow:hidden}
+    .cart-head{padding:18px 18px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.cart-head h2{margin:0;color:var(--blue);font-size:18px}.cart-head small{color:#7b8797;font-size:11px}.close-cart{border:0;background:#f2f4f8;border-radius:9px;width:31px;height:31px;color:#526174;font-size:18px}
+    .product-card{margin:11px 14px 0;padding:11px 12px;border-radius:12px;background:#fff8f1;border:1px solid #f3d9b8;min-height:68px;flex-shrink:0}.product-card.empty{background:#f6f8fb;border-color:#edf0f4;color:#7a8492}.product-card strong{display:block;color:#19396f;font-size:13px;margin-bottom:4px}.product-card small{display:block;color:#687487;font-size:11px;line-height:1.45}.card-actions{display:flex;gap:7px;margin-top:8px}.card-actions button{border:0;border-radius:7px;padding:6px 9px;background:var(--blue);color:#fff;font-size:10px;font-weight:700}.card-actions .quiet{background:#e9edf5;color:#394b68}
+    .cart-items{padding:8px 14px;overflow:auto;flex:1;min-height:0}.empty-basket{margin:35px 7px;text-align:center;color:#8792a2;font-size:12px;line-height:1.7}.cart-item{display:grid;grid-template-columns:45px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid #edf0f4;align-items:center}.swatch{width:42px;height:46px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:inset 0 0 0 1px #0000000c}.item-name{font-size:12px;font-weight:700;color:#29384f}.item-meta{font-size:10px;color:#7d8795;margin-top:3px}.item-price{font-size:11px;font-weight:700;color:#263957;text-align:right}.quantity{display:flex;align-items:center;gap:7px;margin-top:7px}.quantity button{border:1px solid #e3e7ed;background:#fff;border-radius:6px;width:21px;height:21px;color:#314769}.quantity span{font-size:11px}.remove{border:0;background:none;color:#b25772;font-size:10px;padding:4px 0 0}
+    .cart-foot{padding:14px 17px 17px;border-top:1px solid var(--line);background:#fbfcfe}.total-row{display:flex;justify-content:space-between;font-size:13px;color:#687487}.total-row strong{font-size:20px;color:var(--blue)}.checkout-btn{width:100%;margin-top:12px;border:0;border-radius:11px;background:var(--blue);color:white;padding:13px;font-weight:750;box-shadow:0 6px 16px #173d872d}.checkout-btn:disabled{background:#aab4c4;box-shadow:none;cursor:not-allowed}.checkout-note{text-align:center;color:#8b95a3;font-size:9px;margin-top:7px}
+    .joystick{display:none;position:absolute;z-index:4;left:22px;bottom:35px;width:116px;height:116px;border-radius:50%;background:#ffffff60;border:2px solid #ffffffad;touch-action:none}.joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#173d87df;box-shadow:0 3px 12px #11284c55}
+    .modal-backdrop{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:15px;background:#0d1d35a6;backdrop-filter:blur(5px)}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:min(90dvh,780px);overflow:auto;background:white;border-radius:19px;box-shadow:0 25px 80px #07132677}.modal-head{padding:19px 22px;background:linear-gradient(105deg,#163d86,#2856a2);color:white;display:flex;align-items:center;justify-content:space-between}.modal-head h2{font-size:19px;margin:0}.modal-head p{font-size:11px;opacity:.8;margin:5px 0 0}.modal-body{padding:21px 22px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#58657a;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe4ec;border-radius:9px;padding:11px;outline:none;color:#29384e}.field textarea{min-height:70px;resize:vertical}.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 15px}.payment-options label{border:1px solid #e1e6ee;border-radius:9px;padding:10px 7px;text-align:center;font-size:11px;color:#475670}.payment-options input{accent-color:var(--blue)}.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:15px}.primary,.secondary{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:12px}.primary{background:var(--blue);color:white}.secondary{background:#edf0f5;color:#41516a}.scan-status{padding:12px;background:#f0f5ff;border-radius:10px;color:#284f94;font-size:12px;margin-bottom:15px}.invoice{border:1px solid #e3e7ef;padding:18px;border-radius:12px}.invoice-brand{display:flex;justify-content:space-between;border-bottom:1px solid #e5e9f0;padding-bottom:12px;margin-bottom:13px}.invoice-brand strong{color:var(--blue)}.invoice table{width:100%;border-collapse:collapse;font-size:11px}.invoice th,.invoice td{text-align:left;padding:7px 4px;border-bottom:1px solid #eef0f4}.invoice th:last-child,.invoice td:last-child{text-align:right}.invoice-totals{width:220px;margin:12px 0 0 auto;font-size:11px}.invoice-totals div{display:flex;justify-content:space-between;padding:4px 0}.invoice-totals .grand{font-size:16px;font-weight:800;color:var(--blue);border-top:1px solid #dfe4eb;margin-top:5px;padding-top:8px}
+    .toast{position:absolute;z-index:15;left:50%;top:82px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;background:#173d87;color:#fff;padding:11px 17px;border-radius:10px;box-shadow:0 8px 22px #09204c55;font-size:12px;transition:.22s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1100px){.topbar{gap:9px}.brand{min-width:180px}.nav-cats button{padding:8px 7px}.cart-panel{width:320px}.minimap{right:350px}.map-label{right:359px}}
+    @media(max-width:760px){.topbar{left:8px;right:8px;top:8px;min-height:58px;padding:8px 9px;gap:8px}.brand{min-width:0;flex:1}.brand-mark{width:36px;height:36px}.brand strong{font-size:12px}.brand small{font-size:8px}.search-wrap{display:block;position:absolute;top:65px;left:0;right:0;max-width:none}.search-wrap input{height:36px;background:#fff}.nav-cats{display:flex;position:absolute;top:107px;left:0;right:0;flex:none;padding:3px 0;background:#ffffffed;border-radius:9px}.nav-cats button{font-size:10px;padding:7px 9px}.cart-trigger{padding:10px 11px;font-size:11px}.welcome{display:none}.side-tools{left:9px;top:153px;gap:6px}.side-tools button{font-size:10px;padding:8px 9px}.cart-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:43dvh;min-height:275px;max-height:440px;border-radius:16px;transition:transform .25s ease}.cart-panel.mobile-open{transform:translateY(calc(100% - 58px))}.cart-head{padding:11px 14px}.cart-head h2{font-size:15px}.product-card{margin:7px 10px 0;padding:8px 10px;min-height:55px}.product-card strong{font-size:11px}.product-card small{font-size:10px}.card-actions{margin-top:5px}.cart-items{padding:4px 10px}.cart-item{padding:7px 0;grid-template-columns:38px 1fr auto}.swatch{width:35px;height:38px}.cart-foot{padding:9px 12px}.total-row strong{font-size:17px}.checkout-btn{margin-top:8px;padding:10px}.checkout-note{margin-top:4px}.hint{display:none}.minimap{width:103px;height:86px;right:10px;bottom:calc(43dvh + 22px)}.map-label{right:18px;bottom:calc(43dvh + 111px);font-size:8px}.joystick{display:block;bottom:calc(43dvh + 17px);left:13px;width:96px;height:96px}.joy-knob{width:42px;height:42px}.modal{max-height:92dvh}.modal-body{padding:16px}.modal-head{padding:15px 17px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.payment-options{grid-template-columns:1fr}}
+    @media(max-height:650px) and (max-width:760px){.cart-panel{height:39dvh;min-height:230px}.minimap{bottom:calc(39dvh + 15px)}.map-label{bottom:calc(39dvh + 104px)}.joystick{bottom:calc(39dvh + 10px)}}
+    @media print{body *{visibility:hidden!important}.modal-backdrop,.modal-backdrop *{visibility:visible!important}.modal-backdrop{position:static;background:white;padding:0;display:block!important}.modal{box-shadow:none;max-height:none;width:100%;border-radius:0}.modal-head{background:white!important;color:#111;padding:0 0 12px}.modal-head button,.modal-actions{display:none!important}.modal-body{padding:10px 0}.invoice{border:0;padding:0}}
+  </style>
+</head>
+<body>
+<main id="app">
+  <canvas id="world" aria-label="Interactive 3D Janani Fashion World showroom"></canvas>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>Janani Fashion World</strong><small>Style for every story</small></div></div>
+    <label class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search outfits, styles, colours..." aria-label="Search products"></label>
+    <nav id="categories" class="nav-cats" aria-label="Shop categories"></nav>
+    <button id="cartTrigger" class="cart-trigger">Basket <span id="cartCount">0</span></button>
+  </header>
+  <div class="welcome">Welcome to Janani Fashion World · Explore our collections</div>
+  <div class="side-tools"><button id="findBtn">⌕ &nbsp;Find a collection</button><button id="resetView">⌖ &nbsp;Reset view</button></div>
+  <div class="map-label">SHOWROOM MAP</div><canvas id="minimap" class="minimap" width="276" height="236" aria-label="Showroom minimap"></canvas>
+  <div class="hint"><b>Explore:</b> WASD / arrow keys to walk · drag to look · scroll to move<br><b>Shop:</b> click an outfit to select · double-click to add it</div>
+  <div id="joystick" class="joystick" aria-label="Mobile movement joystick"><div class="joy-knob"></div></div>
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-head"><div><h2>Your basket</h2><small id="cartSub">Your next favourite is waiting</small></div><button id="closeCart" class="close-cart" aria-label="Close basket">×</button></div>
+    <div id="productCard" class="product-card empty"><strong>Outfit details</strong><small>Click any outfit in the showroom to see its size, colour and price here.</small></div>
+    <div id="cartItems" class="cart-items"><div class="empty-basket">Your basket is looking lovely and empty.<br>Find something you love around the showroom.</div></div>
+    <div class="cart-foot"><div class="total-row"><span>Basket total</span><strong id="cartTotal">₹0</strong></div><button id="checkoutBtn" class="checkout-btn" disabled>Proceed to checkout →</button><div class="checkout-note">Demo checkout · Secure payment simulation</div></div>
+  </aside>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"><section id="modal" class="modal"></section></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const categories=[
+    {name:"Women's Collection",short:"Women",icon:"✿",base:1299,colors:["#c94870","#2d65a5","#e2ad36","#633a88","#d87845","#56a28b","#e79ab0","#263c57"]},
+    {name:"Men's Collection",short:"Men",icon:"◆",base:1499,colors:["#253a65","#3f7b80","#a7453e","#6c586e","#bf8b45","#30528d","#565c64","#6f8b50"]},
+    {name:"Kids' Collection",short:"Kids",icon:"★",base:699,colors:["#f07171","#5ea6dc","#f2c348","#8d72bd","#69ad81","#f39a56","#e777a7","#4d7b9f"]},
+    {name:"Saree Collection",short:"Sarees",icon:"❋",base:2499,colors:["#a52e4b","#d3932e","#2363a0","#733c87","#32816f","#d06437","#c64f83","#4d538d"]},
+    {name:"Western Wear",short:"Western",icon:"✧",base:1199,colors:["#252d42","#c23f67","#3e76a5","#d4a044","#a84a40","#584779","#5b8c76","#d48368"]},
+    {name:"Traditional Wear",short:"Traditional",icon:"❀",base:1899,colors:["#a63642","#27578d","#d09c35","#643a79","#347b68","#c96b48","#ac4e77","#3d5683"]},
+    {name:"Footwear",short:"Footwear",icon:"◈",base:899,colors:["#593c39","#9f393d","#273a5c","#bd8f42","#624e7f","#39756c","#8a5847","#41434a"]},
+    {name:"Accessories",short:"Accessories",icon:"◇",base:499,colors:["#c39339","#b43e5d","#47769d","#80609b","#4a806f","#d17846","#56658a","#af6581"]}
+  ];
+  const sizes=["S","M","L","XL","XXL"];
+  const products=categories.flatMap((cat,ci)=>Array.from({length:8},(_,i)=>({
+    id:`${ci}-${i}`,category:cat.name,categoryIndex:ci,name:[
+      ["Rose Garden Midi Dress","Everyday Kurta Set","Luxe Chanderi Suit","Satin Evening Dress","Cotton Co-ord Set","Floral Anarkali","Classic Linen Tunic","Velvet Festive Gown"],
+      ["Heritage Oxford Shirt","Urban Denim Jacket","Classic Fit Chinos","Linen Weekend Kurta","Essential Polo Tee","Modern Nehru Jacket","Everyday Check Shirt","Premium Occasion Blazer"],
+      ["Rainbow Play Dress","Little Explorer Set","Twirl Party Frock","Happy Days Tee Set","Tiny Trendsetter Kurta","Cloud Nine Romper","Mini Maharaja Set","Starry Night Pajamas"],
+      ["Royal Banarasi Silk","Garden Kanjivaram","Pearl Chiffon Saree","Temple Border Cotton","Golden Zari Tissue","Midnight Mysore Silk","Blush Organza Saree","Heritage Patola Weave"],
+      ["City Lights Jumpsuit","Weekend Denim Dress","Studio Ribbed Top","Sunset Wrap Dress","Easy Breezy Co-ord","Downtown Wide-Leg Set","Soft Knit Cardigan","After Hours Slip Dress"],
+      ["Maharani Anarkali Set","Royal Blue Sherwani","Festive Embroidered Kurta","Classic Dhoti Set","Regal Lehenga Choli","Heritage Silk Kurta","Celebration Nehru Set","Temple Motif Salwar"],
+      ["City Walk Sneakers","Classic Leather Loafers","Everyday Comfort Flats","Evening Block Heels","Kids' Playtime Shoes","Heritage Mojaris","Urban Street Trainers","Soft Step Sandals"],
+      ["Pearl Drop Earrings","Heritage Clutch Bag","Everyday Silk Scarf","Statement Hair Pins","Golden Charm Bracelet","Classic Leather Belt","Handwoven Potli Bag","Crystal Pendant Set"]
+    ][ci][i],
+    size:sizes[(i+ci)%sizes.length],price:cat.base+i*125+(ci%2)*100,color:cat.colors[i],colorName:["Ruby","Ocean","Sunshine","Lavender","Coral","Sage","Blush","Midnight"][i]
+  })));
+  const productById=new Map(products.map(p=>[p.id,p]));
+  const cart=new Map();
+  let selectedProduct=null,selectedObject=null,selectedMaterials=[],scene,camera,renderer,raycaster,clock,player={x:0,z:10,yaw:0,pitch:0},keys={},objects=[],colliders=[],sectionAnchors=[],staff=[],customers=[],isDragging=false,lastPointer={x:0,y:0},pointerMoved=0,checkoutRunning=false;
+  const canvas=document.getElementById("world"),panel=document.getElementById("cartPanel"),modalBackdrop=document.getElementById("modalBackdrop"),modal=document.getElementById("modal");
+  const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
+  const categoryNav=document.getElementById("categories");
+  categories.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c.icon+" "+c.short;b.title=c.name;b.addEventListener("click",()=>goToSection(i));categoryNav.appendChild(b)});
+  function mat(color,roughness=.72,metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
+  function box(parent,x,y,z,w,h,d,material,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+  function cylinder(parent,x,y,z,r1,r2,h,material,segments=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+  function addCollider(x,z,w,d){colliders.push({x,z,w,d})}
+  function createSign(parent,text,x,y,z,scale=1){const c=document.createElement("canvas");c.width=512;c.height=128;const ctx=c.getContext("2d");ctx.fillStyle="#173d87";ctx.fillRect(0,0,512,128);ctx.fillStyle="#fff";ctx.font="bold 34px Segoe UI, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,64,480);const texture=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(4*scale,1*scale),new THREE.MeshBasicMaterial({map:texture}));mesh.position.set(x,y,z);parent.add(mesh);return mesh}
+  function clothingMesh(parent,product,x,z){
+    const group=new THREE.Group();group.position.set(x,0,z);parent.add(group);
+    const color=mat(product.color,.54);const hanger=mat("#b6bec9",.42,.3);const label=mat("#fff4d9");
+    cylinder(group,0,2.77,0,.013,.013,.25,hanger,6);
+    const hook=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,5,12,Math.PI),hanger);hook.rotation.z=Math.PI;hook.position.set(0,2.88,0);group.add(hook);
+    if(product.category==="Footwear"){
+      const shoe= new THREE.Mesh(new THREE.CapsuleGeometry(.18,.48,4,8),color);shoe.rotation.z=Math.PI/2;shoe.position.set(0,1.08,0);shoe.castShadow=true;group.add(shoe);
+      const sole=new THREE.Mesh(new THREE.BoxGeometry(.8,.09,.38),mat("#f8f5ee"));sole.position.set(0,.88,0);group.add(sole);
+    }else if(product.category==="Accessories"){
+      const bag=new THREE.Mesh(new THREE.BoxGeometry(.48,.52,.2),color);bag.position.set(0,1.35,0);bag.castShadow=true;group.add(bag);
+      const handle=new THREE.Mesh(new THREE.TorusGeometry(.14,.025,7,18,Math.PI),hanger);handle.position.set(0,1.72,.01);group.add(handle);
+    }else{
+      const torso=box(group,0,2.03,0,.42,.67,.2,color);torso.userData.productId=product.id;
+      const sleeveGeo=new THREE.CylinderGeometry(.075,.12,.48,8);
+      [-1,1].forEach(side=>{const s=new THREE.Mesh(sleeveGeo,color);s.position.set(side*.27,2.07,0);s.rotation.z=side*.28;s.castShadow=true;group.add(s)});
+      if(product.category.includes("Saree")||product.category.includes("Traditional")||product.category.includes("Women's")||product.category.includes("Western")||product.category.includes("Kids")){
+        const skirtGeo=new THREE.CylinderGeometry(.15,.43,.84,10,1);const skirt=new THREE.Mesh(skirtGeo,color);skirt.position.set(0,1.3,0);skirt.castShadow=true;group.add(skirt);
+        const seam=new THREE.Mesh(new THREE.TorusGeometry(.37,.018,5,24),mat("#f4d493",.5,.1));seam.rotation.x=Math.PI/2;seam.position.y=.9;group.add(seam);
+      }else{
+        const legs=mat(product.color);[-.12,.12].forEach(dx=>box(group,dx,1.3,0,.18,.86,.19,legs));
+      }
+      const tag=box(group,.26,2.25,.12,.12,.19,.025,label,false);tag.rotation.z=-.22;
+    }
+    group.traverse(o=>{if(o.isMesh){o.userData.productId=product.id;o.userData.isProduct=true}});objects.push(group);return group;
+  }
+  function makeRack(category,index,x,z){
+    const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+    const steel=mat("#4d5b70",.45,.55),wood=mat("#b99168",.68),spot=mat("#e6d5bd");
+    box(g,0,.12,0,5.15,.22,1.08,wood);
+    [-2.32,2.32].forEach(dx=>{box(g,dx,1.36,-.35,.09,2.5,.09,steel);box(g,dx,1.36,.35,.09,2.5,.09,steel)});
+    cylinder(g,0,2.55,-.35,.045,.045,4.7,steel,10);box(g,0,.25,0,4.95,.16,.9,mat("#8b725c"));
+    createSign(g,category.name,0,3.55,-.39,.75);
+    const anchor=new THREE.Vector3(x,0,z);sectionAnchors[index]=anchor;
+    products.filter(p=>p.categoryIndex===index).forEach((p,i)=>clothingMesh(g,p,-1.92+i*.55,-.34));
+    addCollider(x,z,5.5,1.25);
+    const light=new THREE.PointLight(0xffe6c6,14,7,2);light.position.set(x,3.5,z);scene.add(light);
+  }
+  function makeMannequin(x,z,color,kind="dress"){
+    const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const skin=mat("#d7a47f"),cloth=mat(color),black=mat("#242b38"),gold=mat("#c7a46d",.35,.5);
+    cylinder(g,0,1.56,0,.12,.16,.48,skin,10);cylinder(g,0,2.1,0,.25,.16,.64,cloth,10);
+    cylinder(g,0,2.52,0,.13,.16,.24,cloth,10);
+    [-1,1].forEach(s=>{const arm=new THREE.Mesh(new THREE.CylinderGeometry(.065,.08,.56,8),cloth);arm.position.set(s*.32,2.08,0);arm.rotation.z=s*.18;g.add(arm);cylinder(g,s*.1,.8,0,.065,.09,.92,black,8)});
+    cylinder(g,0,2.83,0,.17,.15,.28,skin,12);const hair=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),black);hair.position.set(0,2.98,-.04);g.add(hair);
+    cylinder(g,0,.03,0,.35,.35,.06,gold,16);return g;
+  }
+  function makePerson(x,z,uniform,customer=false,index=0){
+    const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const skin=mat(["#d5a07a","#ba805b","#e0b48d","#a96f51"][index%4]),top=mat(uniform),pants=mat(customer?["#475972","#554862","#735953"][index%3]:"#f4f6fb"),hair=mat("#332a2b");
+    const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.21,.5,4,8),top);torso.position.y=1.35;torso.castShadow=true;g.add(torso);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);head.position.y=1.9;head.castShadow=true;g.add(head);
+    const hairMesh=new THREE.Mesh(new THREE.SphereGeometry(.175,10,8,0,Math.PI*2,0,Math.PI*.56),hair);hairMesh.position.y=1.97;g.add(hairMesh);
+    const limbs=[];[-1,1].forEach(s=>{const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.34,3,7),customer?skin:top);arm.position.set(s*.29,1.39,0);arm.rotation.z=s*.12;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.43,3,7),pants);leg.position.set(s*.11,.57,0);g.add(leg);limbs.push(leg)});
+    if(!customer){const badge=box(g,-.1,1.43,.2,.1,.13,.025,mat("#e4c571"),false);badge.rotation.z=.1}
+    g.userData={limbs,customer,origin:new THREE.Vector3(x,0,z),phase:index*.8};return g;
+  }
+  function makeCounter(x,z,number){
+    const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const navy=mat("#213d70"),wood=mat("#b58c63"),white=mat("#f4f5f8"),black=mat("#252c38");
+    box(g,0,.62,0,3.1,1.16,1.35,navy);box(g,0,1.25,0,3.22,.13,1.45,wood);
+    box(g,0,1.85,-.35,.8,.82,.1,black);box(g,0,1.85,-.285,.7,.67,.02,mat("#72b5c5"),false);
+    box(g,-.68,1.36,-.28,.25,.06,.22,black);box(g,-.68,1.46,-.28,.1,.15,.1,mat("#e5b34d"));
+    box(g,1,1.44,.22,.38,.55,.3,white);box(g,1,1.76,.22,.55,.12,.38,mat("#d9e3ed"));
+    createSign(g,`BILLING ${number}`,0,2.48,-.55,.55);addCollider(x,z,3.5,1.7);
+    const worker=makePerson(x, z+1.5, number===2?"#173d87":"#284a91",false,number+5);worker.rotation.y=Math.PI;staff.push(worker);
+  }
+  function setupScene(){
+    scene=new THREE.Scene();scene.background=new THREE.Color("#c6d9e8");scene.fog=new THREE.Fog("#c6d9e8",38,78);
+    camera=new THREE.PerspectiveCamera(67,innerWidth/innerHeight,.1,120);camera.position.set(0,1.65,10);
+    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;toneMappingSet();
+    scene.add(new THREE.HemisphereLight(0xe8f4ff,0x927c70,2.4));
+    const key=new THREE.DirectionalLight(0xfff1d8,3.2);key.position.set(-7,12,10);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-24;key.shadow.camera.right=24;key.shadow.camera.top=20;key.shadow.camera.bottom=-20;scene.add(key);
+    const floor=box(scene,0,-.18,0,38,.3,30,mat("#e3d8cd",.56),false);floor.receiveShadow=true;
+    for(let i=0;i<38;i++){const line=box(scene,-18+i, -.017,0,.018,.008,30,mat(i%2?"#d9cdbf":"#eee5dc"),false);line.receiveShadow=false}
+    const wall=mat("#f8f8fb"),blue=mat("#1a3e81");
+    box(scene,0,3,-15,38,6,.35,wall);box(scene,-19,3,0,.35,6,30,wall);box(scene,19,3,0,.35,6,30,wall);
+    box(scene,-9,3,15,.35,6,.35,blue);box(scene,9,3,15,.35,6,.35,blue);
+    box(scene,-4.55,2.1,14.95,8.7,4.2,.11,mat("#b7d6e5",.18,.2),false);box(scene,4.55,2.1,14.95,8.7,4.2,.11,mat("#b7d6e5",.18,.2),false);
+    box(scene,0,1.8,14.86,.08,3.7,.12,mat("#d7e5ed",.25,.5),false);
+    const header=createSign(scene,"JANANI FASHION WORLD  ·  NEW ARRIVALS",0,5,14.7,2.35);header.rotation.y=Math.PI;
+    addCollider(0,15,38,.6);addCollider(-19,0,.6,30);addCollider(19,0,.6,30);addCollider(0,-15,38,.6);
+    categories.forEach((c,i)=>{const spots=[[-12,-8],[-12,0],[-12,8],[12,-8],[12,0],[12,8],[-5,-8],[5,-8]];makeRack(c.name,i,spots[i][0],spots[i][1])});
+    // Entrance feature zone: new arrivals, offers, and mannequins.
+    const display=mat("#f3dce6");box(scene,-.1,.42,11.4,8.4,.84,1.15,mat("#f8f5f4"));createSign(scene,"NEW ARRIVALS  ·  UP TO 40% OFF",0,2.5,10.7,1.5);
+    makeMannequin(-3.2,10.9,"#d95d82");makeMannequin(-1.3,10.9,"#2f65a5");makeMannequin(1.2,10.9,"#d3a13f");makeMannequin(3.2,10.9,"#6e4a8f");
+    box(scene,-8,1.35,11.1,3.3,2.7,.25,blue);createSign(scene,"STYLE EVENT  ·  SAVE 25%",-8,2.9,10.93,.7);
+    box(scene,8,1.35,11.1,3.3,2.7,.25,mat("#f1d9e5"));createSign(scene,"FRESH FINDS  ·  JUST IN",8,2.9,10.93,.7);
+    addCollider(-.1,11.4,8.8,1.45);addCollider(-8,11.1,3.5,.55);addCollider(8,11.1,3.5,.55);
+    // Three staffed checkouts, with the central station reserved for checkout.
+    makeCounter(-6,-11.2,1);makeCounter(0,-11.2,2);makeCounter(6,-11.2,3);
+    const mirrorMat=new THREE.MeshStandardMaterial({color:"#c8dce6",metalness:.78,roughness:.12});[-7,7].forEach(x=>{box(scene,x,1.8,-1.2,.08,3,.13,mirrorMat,false);box(scene,x,3.35,-1.2,.25,.12,.18,mat("#bd9d71"))});
+    // Fitting rooms sit behind the central aisle, with curtain-front privacy.
+    const partition=mat("#f1e7e8"),curtain=mat("#d7e2f2"),trim=mat("#bca17c");
+    [-1.15,1.15].forEach(x=>{box(scene,x,1.55,-5.7,.12,3.1,2.4,partition);box(scene,x,1.55,-4.5,.12,1.5,.12,trim);box(scene,x,1.55,-4.43,.95,2.7,.08,curtain)});
+    box(scene,0,1.55,-6.9,2.4,3.1,.12,partition);createSign(scene,"FITTING ROOMS",0,3.45,-4.35,.65);addCollider(0,-6,2.7,2.5);
+    for(let i=0;i<9;i++){const x=-16+i*4;const fixture=new THREE.Group();fixture.position.set(x,5.55,0);scene.add(fixture);box(fixture,0,0,0,1.3,.12,.68,mat("#fff9e9"));const pl=new THREE.PointLight(0xffe3b2,20,10,2);pl.position.set(0,-.6,0);fixture.add(pl)}
+    // Smaller featured displays between collection aisles.
+    [-4,4].forEach(x=>{box(scene,x,.55,2.5,1.5,1.1,1.1,woodenMaterial());makeMannequin(x,2.5,x<0?"#c34b72":"#385f9b")});
+    staff.push(makePerson(-8,1,"#173d87",false,1),makePerson(8,1,"#fff",false,2),makePerson(2,5,"#173d87",false,3));
+    customers.push(makePerson(-3,4,"#c14d73",true,0),makePerson(4,-3,"#6581a3",true,1),makePerson(2,8,"#d6a64f",true,2),makePerson(-5,-3,"#618b70",true,3));
+    raycaster=new THREE.Raycaster();clock=new THREE.Clock();
+  }
+  function toneMappingSet(){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05}
+  function woodenMaterial(){return mat("#b68e64")}
+  function updateCamera(){camera.position.set(player.x,1.65,player.z);camera.rotation.order="YXZ";camera.rotation.y=player.yaw;camera.rotation.x=player.pitch}
+  function blocked(x,z){
+    if(x<-17.8||x>17.8||z<-13.8||z>13.65)return true;
+    for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.34&&Math.abs(z-c.z)<c.d/2+.34)return true}
+    return false;
+  }
+  function animate(){
+    requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),speed=5.2*dt;let forward=0,side=0;
+    if(!checkoutRunning){if(keys.KeyW||keys.ArrowUp)forward++;if(keys.KeyS||keys.ArrowDown)forward--;if(keys.KeyD||keys.ArrowRight)side++;if(keys.KeyA||keys.ArrowLeft)side--}
+    const fx=-Math.sin(player.yaw),fz=-Math.cos(player.yaw),rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw),len=Math.hypot(forward,side)||1;
+    const nx=player.x+(fx*forward+rx*side)/len*speed,nz=player.z+(fz*forward+rz*side)/len*speed;
+    if(!blocked(nx,player.z))player.x=nx;if(!blocked(player.x,nz))player.z=nz;
+    if(checkoutRunning&&checkoutTarget){const dx=checkoutTarget.x-player.x,dz=checkoutTarget.z-player.z,d=Math.hypot(dx,dz);if(d>.18){const tx=player.x+dx/d*Math.min(dt*3.4,d),tz=player.z+dz/d*Math.min(dt*3.4,d);if(!blocked(tx,player.z))player.x=tx;if(!blocked(player.x,tz))player.z=tz}else{checkoutRunning=false;checkoutTarget=null;beginScanning()}}
+    const t=clock.elapsedTime;[...staff,...customers].forEach((person,i)=>{person.userData.limbs.forEach((limb,j)=>{limb.rotation.x=Math.sin(t*2.7+person.userData.phase+j*Math.PI)*.06});if(person.userData.customer){const o=person.userData.origin;person.position.x=o.x+Math.sin(t*.25+person.userData.phase)*.65;person.position.z=o.z+Math.cos(t*.21+person.userData.phase)*.45;person.rotation.y=Math.sin(t*.2+person.userData.phase)*.5}});
+    updateCamera();renderer.render(scene,camera);drawMinimap();
+  }
+  let checkoutTarget=null;
+  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight)}
+  function drawMinimap(){
+    const c=document.getElementById("minimap"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="#e9e4dc";ctx.fillRect(0,0,c.width,c.height);
+    const sx=c.width/38,sz=c.height/30;ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.strokeRect(2,2,c.width-4,c.height-4);
+    colliders.filter(o=>o.w<10&&o.d<4).forEach(o=>{ctx.fillStyle="#34588b";ctx.fillRect((o.x-o.w/2+19)*sx,(o.z-o.d/2+15)*sz,o.w*sx,o.d*sz)});
+    ctx.fillStyle="#d891b0";sectionAnchors.forEach((p,i)=>{ctx.beginPath();ctx.arc((p.x+19)*sx,(p.z+15)*sz,5,0,Math.PI*2);ctx.fill();ctx.font="9px Arial";ctx.fillStyle="#243754";ctx.fillText(String(i+1),(p.x+19)*sx+5,(p.z+15)*sz+3);ctx.fillStyle="#d891b0"});
+    ctx.fillStyle="#1c48a0";ctx.beginPath();ctx.arc((player.x+19)*sx,(player.z+15)*sz,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#1c48a0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo((player.x+19)*sx,(player.z+15)*sz);ctx.lineTo((player.x+19)*sx-Math.sin(player.yaw)*12,(player.z+15)*sz-Math.cos(player.yaw)*12);ctx.stroke();
+  }
+  function selectProduct(p){
+    selectedProduct=p;
+    selectedMaterials.forEach(({material,emissive,intensity})=>{material.emissive.copy(emissive);material.emissiveIntensity=intensity});selectedMaterials=[];
+    selectedObject=objects.find(o=>o.children.some(child=>child.userData.productId===p.id)||o.getObjectByProperty("userData.productId",p.id));
+    if(selectedObject)selectedObject.traverse(o=>{if(o.isMesh&&o.userData.isProduct){const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(material=>{if(material.emissive){selectedMaterials.push({material,emissive:material.emissive.clone(),intensity:material.emissiveIntensity});material.emissive.set("#ff7900");material.emissiveIntensity=.75}})}});
+    document.querySelectorAll(".nav-cats button").forEach((b,i)=>b.classList.toggle("active",i===p.categoryIndex));
+    const card=document.getElementById("productCard");card.classList.remove("empty");card.innerHTML=`<strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.category)} · Size ${p.size} · ${escapeHtml(p.colorName)} · <b>${money(p.price)}</b></small><div class="card-actions"><button id="cardAdd">Add to basket</button><button id="cardMore" class="quiet">Add More +</button></div>`;
+    document.getElementById("cardAdd").onclick=()=>addToCart(p);document.getElementById("cardMore").onclick=()=>addToCart(p);
+  }
+  function addToCart(p){
+    const existing=cart.get(p.id);if(existing)existing.qty++;else cart.set(p.id,{product:p,qty:1});
+    renderCart();notify(`${p.name} added to your basket`);
+  }
+  function renderCart(){
+    const list=document.getElementById("cartItems");let quantity=0,total=0;
+    if(!cart.size){list.innerHTML='<div class="empty-basket">Your basket is looking lovely and empty.<br>Find something you love around the showroom.</div>'}
+    else{list.innerHTML="";cart.forEach(({product:p,qty})=>{quantity+=qty;total+=p.price*qty;const row=document.createElement("article");row.className="cart-item";row.innerHTML=`<div class="swatch" style="background:${p.color}">✦</div><div><div class="item-name">${escapeHtml(p.name)}</div><div class="item-meta">${escapeHtml(p.category)} · ${p.size} · ${p.colorName}</div><div class="quantity"><button aria-label="Decrease quantity">−</button><span>${qty}</span><button aria-label="Increase quantity">+</button></div><button class="remove">Remove</button></div><div class="item-price">${money(p.price*qty)}</div>`;
+      const btns=row.querySelectorAll(".quantity button");btns[0].onclick=()=>changeQty(p.id,-1);btns[1].onclick=()=>changeQty(p.id,1);row.querySelector(".remove").onclick=()=>{cart.delete(p.id);renderCart()};list.appendChild(row)})}
+    document.getElementById("cartCount").textContent=String(quantity);document.getElementById("cartTotal").textContent=money(total);document.getElementById("checkoutBtn").disabled=!cart.size;document.getElementById("cartSub").textContent=quantity?`${quantity} ${quantity===1?"piece":"pieces"} selected`:"Your next favourite is waiting";
+  }
+  function changeQty(id,delta){const item=cart.get(id);if(!item)return;item.qty+=delta;if(item.qty<1)cart.delete(id);renderCart()}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function notify(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2200)}
+  function goToSection(i){const p=sectionAnchors[i];if(!p)return;let dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz)||1;const tx=p.x-dx/d*3.5,tz=p.z-dz/d*3.5;player.yaw=Math.atan2(-(p.x-tx),-(p.z-tz));if(!blocked(tx,tz)){player.x=tx;player.z=tz}else{player.x=p.x+(p.x<0?3.7:-3.7);player.z=p.z+2.4}document.querySelector(".welcome").textContent=categories[i].icon+"  "+categories[i].name;setTimeout(()=>document.querySelector(".welcome").textContent="Welcome to Janani Fashion World · Explore our collections",2300)}
+  function productAtEvent(e){const rect=canvas.getBoundingClientRect();const mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(objects,true);if(!hits.length)return null;let id=hits[0].object.userData.productId;return productById.get(id)||null}
+  let lastTap=0;
+  canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;isDragging=true;lastPointer={x:e.clientX,y:e.clientY};pointerMoved=0;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener("pointermove",e=>{if(!isDragging)return;const dx=e.clientX-lastPointer.x,dy=e.clientY-lastPointer.y;pointerMoved+=Math.abs(dx)+Math.abs(dy);player.yaw-=dx*.004;player.pitch=Math.max(-1.05,Math.min(1.05,player.pitch-dy*.003));lastPointer={x:e.clientX,y:e.clientY}});
+  canvas.addEventListener("pointerup",e=>{isDragging=false;if(pointerMoved<8){const p=productAtEvent(e);if(p){selectProduct(p);const now=Date.now();if(now-lastTap<360)addToCart(p);lastTap=now}}});
+  canvas.addEventListener("wheel",e=>{e.preventDefault();const step=Math.sign(e.deltaY)*.9;const x=player.x-Math.sin(player.yaw)*step,z=player.z-Math.cos(player.yaw)*step;if(!blocked(x,z)){player.x=x;player.z=z}},{passive:false});
+  window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys[e.code]=true});
+  window.addEventListener("keyup",e=>keys[e.code]=false);window.addEventListener("blur",()=>keys={});window.addEventListener("resize",resize);
+  const joy=document.getElementById("joystick"),knob=joy.querySelector(".joy-knob");let joyActive=false;
+  joy.addEventListener("pointerdown",e=>{joyActive=true;joy.setPointerCapture(e.pointerId);moveJoy(e)});
+  joy.addEventListener("pointermove",e=>{if(joyActive)moveJoy(e)});
+  joy.addEventListener("pointerup",()=>{joyActive=false;keys={};knob.style.transform="translate(-50%,-50%)"});
+  function moveJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dist=Math.hypot(dx,dy),max=33,k=Math.min(1,max/(dist||1)),x=dx*k,y=dy*k;knob.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px))`;keys={KeyW:dy<-10,KeyS:dy>10,KeyA:dx<-10,KeyD:dx>10}}
+  document.getElementById("cartTrigger").onclick=()=>panel.classList.toggle("mobile-open");
+  document.getElementById("closeCart").onclick=()=>{if(innerWidth<=760)panel.classList.add("mobile-open")};
+  document.getElementById("resetView").onclick=()=>{player={x:0,z:10,yaw:0,pitch:0};notify("View reset to the entrance")};
+  document.getElementById("findBtn").onclick=()=>{const q=prompt("Which collection would you like to visit? Type a section name:");if(q){const i=categories.findIndex(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.short.toLowerCase()===q.toLowerCase());if(i>=0)goToSection(i);else notify("No matching collection found")}};
+  document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;const p=products.find(x=>x.name.toLowerCase().includes(q)||x.category.toLowerCase().includes(q)||x.colorName.toLowerCase().includes(q));if(p){selectProduct(p);goToSection(p.categoryIndex)}});
+  function openModal(content){modal.innerHTML=content;modalBackdrop.classList.add("open")}
+  function closeModal(){modalBackdrop.classList.remove("open")}
+  modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop&&!checkoutRunning)closeModal()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!checkoutRunning)closeModal()});
+  document.getElementById("checkoutBtn").onclick=beginCheckout;
+  function beginCheckout(){
+    if(!cart.size||checkoutRunning)return;checkoutRunning=true;closeModal();notify("Heading to Billing Counter 2…");
+    checkoutTarget={x:1.7,z:-8.5};
+    setTimeout(()=>{if(checkoutRunning&&checkoutTarget){player.x=1.7;player.z=-8.5;checkoutRunning=false;checkoutTarget=null;beginScanning()}},6000);
+  }
+  function beginScanning(){
+    const items=[...cart.values()];if(!items.length)return;
+    openModal(`<div class="modal-head"><div><h2>Welcome to Billing Counter 2</h2><p>Janani Fashion World · Your personal checkout</p></div><button class="close-cart" id="modalClose" aria-label="Close">×</button></div><div class="modal-body"><div class="scan-status" id="scanStatus">✦ &nbsp;Our stylist is scanning your selected outfits…</div><div id="scanList"></div></div>`);
+    document.getElementById("modalClose").onclick=closeModal;const list=document.getElementById("scanList");items.forEach((it,i)=>setTimeout(()=>{if(!document.getElementById("scanList"))return;const row=document.createElement("div");row.style.cssText="display:flex;justify-content:space-between;padding:9px 3px;border-bottom:1px solid #edf0f4;font-size:12px";row.innerHTML=`<span>✓ &nbsp;${escapeHtml(it.product.name)} × ${it.qty}</span><strong>${money(it.product.price*it.qty)}</strong>`;list.appendChild(row);if(i===items.length-1)setTimeout(showCustomerForm,550)},350+i*420));
+  }
+  function showCustomerForm(){
+    const total=[...cart.values()].reduce((s,x)=>s+x.product.price*x.qty,0);
+    openModal(`<div class="modal-head"><div><h2>Complete your purchase</h2><p>Just a few details for your Janani order</p></div><button class="close-cart" id="modalClose" aria-label="Close">×</button></div><form class="modal-body" id="customerForm"><div class="scan-status">✓ &nbsp;All ${cart.size} selected style${cart.size===1?"":"s"} scanned · Basket ${money(total)}</div><div class="field-grid"><div class="field"><label for="customerName">Full name</label><input id="customerName" name="name" required autocomplete="name" placeholder="Your full name"></div><div class="field"><label for="customerPhone">Mobile number</label><input id="customerPhone" name="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number"></div><div class="field full"><label for="customerAddress">Delivery address</label><textarea id="customerAddress" name="address" required autocomplete="street-address" placeholder="House / street, city, PIN code"></textarea></div></div><div class="field"><label>Choose a demo payment method</label></div><div class="payment-options"><label><input type="radio" name="payment" value="UPI" checked> UPI</label><label><input type="radio" name="payment" value="Cash"> Cash</label><label><input type="radio" name="payment" value="Debit / Credit Card"> Debit / Credit Card</label></div><div class="scan-status">Demo only — no real payment will be collected. GST is calculated at 5%.</div><div class="modal-actions"><button type="button" class="secondary" id="cancelCheckout">Back</button><button type="submit" class="primary">Place demo order →</button></div></form>`);
+    document.getElementById("modalClose").onclick=closeModal;document.getElementById("cancelCheckout").onclick=()=>{closeModal();checkoutRunning=false};
+    document.getElementById("customerForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const d={name:f.get("name").trim(),phone:f.get("phone").trim(),address:f.get("address").trim(),payment:f.get("payment")};if(!d.name||!d.phone||!d.address)return;showInvoice(d)});
+  }
+  function showInvoice(details){
+    const subtotal=[...cart.values()].reduce((s,x)=>s+x.product.price*x.qty,0),gst=Math.round(subtotal*.05),grand=subtotal+gst,invoiceNo=`JFW-${Date.now().toString().slice(-8)}`;
+    const rows=[...cart.values()].map(({product:p,qty})=>`<tr><td>${escapeHtml(p.name)}<br><small>${escapeHtml(p.category)} · Size ${p.size}</small></td><td>${qty}</td><td>${money(p.price)}</td><td>${money(p.price*qty)}</td></tr>`).join("");
+    openModal(`<div class="modal-head"><div><h2>Order confirmed</h2><p>Thank you for shopping with Janani Fashion World</p></div><button class="close-cart" id="modalClose" aria-label="Close">×</button></div><div class="modal-body"><article class="invoice"><div class="invoice-brand"><div><strong>JANANI FASHION WORLD</strong><div style="font-size:10px;color:#758094;margin-top:4px">Style for every story · Tax invoice</div></div><div style="text-align:right;font-size:10px">Invoice <b>${invoiceNo}</b><br>${new Date().toLocaleDateString("en-IN")}</div></div><div style="font-size:11px;line-height:1.7;margin-bottom:13px"><b>Bill to:</b> ${escapeHtml(details.name)}<br><b>Mobile:</b> ${escapeHtml(details.phone)}<br><b>Delivery:</b> ${escapeHtml(details.address)}<br><b>Payment:</b> ${escapeHtml(details.payment)} (demo)</div><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="invoice-totals"><div><span>Subtotal</span><span>${money(subtotal)}</span></div><div><span>GST (5%)</span><span>${money(gst)}</span></div><div class="grand"><span>Total</span><span>${money(grand)}</span></div></div><p style="font-size:10px;color:#7c8795;text-align:center;margin:20px 0 0">This is a demo invoice. No payment has been processed.</p></article><div class="modal-actions"><button class="secondary" id="doneBtn">Continue shopping</button><button class="primary" id="printBtn">▣ &nbsp;Print bill</button></div></div>`);
+    document.getElementById("modalClose").onclick=closeModal;document.getElementById("printBtn").onclick=()=>window.print();document.getElementById("doneBtn").onclick=()=>{closeModal();cart.clear();renderCart();selectedProduct=null};
+  }
+  try{
+    if(!window.THREE)throw new Error("Three.js did not load. Check your internet connection and reload the page.");
+    setupScene();renderCart();animate();
+  }catch(error){console.error(error);document.querySelector(".welcome").textContent="Showroom could not start: "+error.message;document.querySelector(".welcome").style.color="#9b273d"}
+})();
+</script>
+</body>
+</html>
